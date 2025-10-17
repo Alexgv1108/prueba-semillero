@@ -1,3 +1,29 @@
 import { Routes } from '@angular/router';
+import { Login } from './auth/login/login';
+import { Register } from './auth/register/register';
+import { Home } from './landing/home/home';
+import { NotFound } from './shared/not-found/not-found';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: '',
+        component: Home
+    },
+    {
+        path: 'auth',
+        children: [
+            {
+                path: 'login',
+                component: Login
+            },
+            {
+                path: 'register',
+                component: Register
+            }
+        ]
+    },
+    {
+        path: '**',
+        component: NotFound
+    }
+];

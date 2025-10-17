@@ -1,0 +1,12 @@
+
+<input type="text" placeholder="Buscar Pokémon..." [(ngModel)]="searchTerm" />
+<button (click)="findPokemonByName(searchTerm)">Buscar</button>
+
+<p *ngIf="pokemon">{{ pokemon.name | titlecase }}</p>
+<p *ngIf="!pokemon && searchTerm">Pokémon no encontrado</p>
+
+<ul>
+  <li *ngFor="let p of pokemons">
+    {{ p.name | titlecase }}
+  </li>
+</ul>
